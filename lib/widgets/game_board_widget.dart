@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/app_localizations.dart';
 import '../models/game.dart';
 import 'domino_tile_widget.dart';
 
@@ -24,11 +25,13 @@ class GameBoardWidget extends StatelessWidget {
                 color: Colors.white.withOpacity(0.5),
               ),
               const SizedBox(height: 8),
-              Text(
-                'Починайте гру',
-                style: TextStyle(
-                  color: Colors.white.withOpacity(0.7),
-                  fontSize: 16,
+              Builder(
+                builder: (ctx) => Text(
+                  AppLocalizations.of(ctx).newGame,
+                  style: TextStyle(
+                    color: Colors.white.withOpacity(0.7),
+                    fontSize: 16,
+                  ),
                 ),
               ),
             ],

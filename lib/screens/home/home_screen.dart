@@ -384,15 +384,44 @@ class _HomeScreenState extends State<HomeScreen> {
             child: const Text('Скасувати'),
           ),
           ElevatedButton(
-            onPressed: () {
+            onPressed: () async {
+              final code = codeController.text.trim().toUpperCase();
+              if (code.length != 6) return;
               Navigator.pop(context);
-              // TODO: implement join by code logic
+              await _joinGameByCode(code);
             },
             child: const Text('Приєднатись'),
           ),
         ],
       ),
     );
+  }
+
+  Future<void> _joinGameByCode(String code) async {
+    final authProvider = context.read<AuthProvider>();
+    final gameProvider = context.read<GameProvider>();
+    final user = authProvider.currentUser;
+    if (user == null) return;
+
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Пошук гри...')),
+    );
+
+    await gameProvider.joinOnlineGame(
+      gameId: code,
+      playerId: user.uid,
+      playerName: user.displayName,
+      playerAvatar: user.photoUrl,
+    );
+
+    if (mounted && gameProvider.state == GameProviderState.inGame) {
+      context.push(AppRoutes.game);
+    } else if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Гру не знайдено. Перевірте код.')),
+      );
+    }
   }
 }
 

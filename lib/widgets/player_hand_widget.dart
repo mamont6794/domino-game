@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/app_localizations.dart';
 import '../models/domino.dart';
 import 'domino_tile_widget.dart';
 
@@ -45,7 +46,9 @@ class _PlayerHandWidgetState extends State<PlayerHandWidget> {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 4),
             child: Text(
-              widget.isMyTurn ? '🎲 Ваш хід' : 'Ваші кістки',
+              widget.isMyTurn
+                  ? AppLocalizations.of(context).yourTurn
+                  : AppLocalizations.of(context).yourTiles,
               style: TextStyle(
                 fontSize: 12,
                 color: widget.isMyTurn
